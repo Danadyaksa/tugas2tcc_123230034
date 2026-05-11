@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes App - Catatan Harian</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;600;700&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div class="app-container">
+        <header class="app-header">
+            <h1>Notes App</h1>
+            <p>123230034</p>
+        </header>
+
+        <section class="input-section">
+            <div class="input-card">
+                <input type="hidden" id="noteId">
+                <input type="text" id="judul" placeholder="Judul catatan" autocomplete="off">
+                <textarea id="isi" rows="4" placeholder="Isi catatan"></textarea>
+                <div class="action-bar">
+                    <button id="saveBtn" class="btn-save" onclick="saveNote()">Simpan Catatan</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="section-divider">
+            <h2>Koleksi Catatan</h2>
+        </div>
+
+        <section id="notesList" class="notes-grid">
+            <p class="loading-text">Sedang memuat catatan</p>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

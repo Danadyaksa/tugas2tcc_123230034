@@ -1,0 +1,232 @@
+/* --- Reset Default Browser --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    /* Latar belakang sangat terang, bersih */
+    background-color: #fcfcfc;
+    /* Font 'Inter' untuk tulisan biasa, 'Quicksand' untuk Judul biar agak lucu tapi tetep rapi */
+    font-family: 'Inter', sans-serif;
+    color: #444;
+    line-height: 1.6;
+}
+
+.app-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 30px 15px;
+}
+
+/* --- Header Section --- */
+.app-header {
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 10px;
+}
+
+.app-header h1 {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #ff85a1; /* Pink lembut untuk logo/judul */
+}
+
+.app-header p {
+    font-size: 0.95rem;
+    color: #888;
+}
+
+/* --- Input Section (Form Atas) --- */
+.input-section {
+    margin-bottom: 20px;
+}
+
+.input-card {
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    /* Shadow tipis banget biar kelihatan bersih */
+    box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    border: 1px solid #f0f0f0;
+}
+
+input[type="text"], textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 12px;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    background-color: #fafafa;
+    transition: all 0.2s;
+}
+
+input[type="text"]:focus, textarea:focus {
+    border-color: #ffc2d1; /* Pink soft saat focus */
+    background-color: #fff;
+    box-shadow: 0 0 0 3px rgba(255, 194, 209, 0.2);
+}
+
+textarea {
+    resize: none; /* Matikan resize biar rapi */
+}
+
+.action-bar {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-save {
+    background-color: #ffa4b6; /* Warna pink utama lembut */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 20px; /* Tombol lonjong bulat */
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.btn-save:hover {
+    background-color: #ff85a1;
+}
+
+.btn-save:disabled {
+    background-color: #ddd;
+    cursor: not-allowed;
+}
+
+/* --- Divider --- */
+.section-divider {
+    text-align: center;
+    margin: 40px 0 20px 0;
+    border-bottom: 1px solid #eee;
+    height: 20px;
+}
+
+.section-divider h2 {
+    font-family: 'Quicksand', sans-serif;
+    display: inline-block;
+    background: #fcfcfc;
+    padding: 0 15px;
+    font-size: 1.1rem;
+    color: #999;
+}
+
+/* --- Notes Grid Section --- */
+.notes-grid {
+    display: grid;
+    /* Grid otomatis: kartu akan turun jika layar sempit */
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    padding: 10px 0;
+}
+
+/* --- Tampilan Kartu Catatan Baru --- */
+.note-card {
+    border-radius: 10px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    /* Tidak pakai rotate, lurus dan rapi */
+    border: 1px solid rgba(0,0,0,0.03); /* Border tipis samar */
+    transition: box-shadow 0.2s;
+}
+
+.note-card:hover {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05); /* Sedikit pop saat di-hover */
+}
+
+.card-header {
+    margin-bottom: 10px;
+    padding-bottom: 5px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.card-header h3 {
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #333;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap; /* Judul 1 baris */
+}
+
+.card-date {
+    font-size: 0.75rem;
+    color: #888;
+}
+
+.card-body {
+    flex-grow: 1; /* Isi mengambil sisa ruang */
+    margin-bottom: 15px;
+}
+
+.card-body p {
+    font-size: 0.9rem;
+    color: #555;
+    /* Biar baris teks rapi */
+    white-space: pre-wrap; 
+}
+
+.card-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+    padding-top: 10px;
+}
+
+/* --- Tombol Aksi di Kartu --- */
+.action-btn {
+    background: transparent;
+    border: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    padding: 4px 8px;
+    border-radius: 4px;
+    transition: background-color 0.2s;
+}
+
+.action-btn.edit {
+    color: #5dade2; /* Biru soft */
+}
+
+.action-btn.edit:hover {
+    background-color: rgba(93, 173, 226, 0.1);
+}
+
+.action-btn.delete {
+    color: #e74c3c; /* Merah soft */
+}
+
+.action-btn.delete:hover {
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* --- Text States --- */
+.loading-text, .empty-text, .error-text {
+    grid-column: 1 / -1; /* Full width grid */
+    text-align: center;
+    color: #bbb;
+    font-size: 0.9rem;
+    margin-top: 30px;
+}
+
+.error-text { color: #e74c3c; }
+
+/* --- Responsive (Layar HP) --- */
+@media (max-width: 600px) {
+    .app-header h1 { font-size: 1.8rem; }
+    .notes-grid { grid-template-columns: 1fr; } /* 1 kolom di HP */
+    .input-card { padding: 15px; }
+}
